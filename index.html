@@ -23,9 +23,49 @@
 </head>
 
 <body>
+  <h1>Recept från TheMealDB</h1>
 
-  <!-- Add your site or application content here -->
-  <p>Hello world! This is HTML5 Boilerplate.</p>
+  <div class="controls">
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="Sök efter recept (t ex 'chicken')"
+    />
+    <select id="categorySelect">
+      <option value="">Alla kategorier</option>
+      <!-- Kategorier fylls i med JavaScript -->
+    </select>
+  </div>
+
+  <div id="mealsContainer" class="meal-list"></div>
+
+  <div class="pagination">
+    <button id="prevBtn">Föregående</button>
+    <span class="page-info" id="pageInfo"></span>
+    <button id="nextBtn">Nästa</button>
+  </div>
+
+  <p class="error" id="errorMessage"></p>
+  <p class="empty-message" id="emptyMessage">
+    Inga recept matchar din sökning eller filtrering.
+  </p>
+
+  <!-- Modal för receptdetaljer -->
+  <div id="mealModalOverlay" class="modal-overlay">
+    <div class="modal">
+      <button class="modal-close" id="modalCloseBtn">&times;</button>
+      <h2 id="modalTitle"></h2>
+      <p class="modal-subtitle" id="modalCategoryArea"></p>
+      <img id="modalImage" alt="" />
+
+      <h3>Ingredienser</h3>
+      <ul id="modalIngredients"></ul>
+
+      <h3>Instruktioner</h3>
+      <p id="modalInstructions"></p>
+    </div>
+  </div>
+
   <script src="js/app.js"></script>
 
 </body>
